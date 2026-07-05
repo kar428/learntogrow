@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LearnToGrow | Official Encyclopedic Code Hub</title>
+    <title>LearnToGrow | Free Coding Tutorials & Notes</title>
     <style>
-        /* Base Reset and Modern Theme styling */
+        /* Modern Clean CSS Reset */
         * {
             margin: 0;
             padding: 0;
@@ -15,235 +15,286 @@
         }
 
         body {
-            background: linear-gradient(135deg, #0f172a 0%, #111827 100%);
-            color: #f3f4f6;
+            background-color: #0f172a;
+            color: #f1f5f9;
             min-height: 100vh;
-            padding: 2rem 1rem;
             display: flex;
             flex-direction: column;
+        }
+
+        /* CodeWithHarry Inspired Navigation Top Bar */
+        nav {
+            background-color: #1e293b;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
             align-items: center;
+            border-bottom: 1px solid #334155;
+            position: sticky;
+            top: 0;
+            z-index: 100;
         }
 
-        header {
-            text-align: center;
-            margin: 3rem 0;
-        }
-
-        header h1 {
-            font-size: 3.5rem;
+        .logo {
+            font-size: 1.5rem;
             font-weight: 800;
-            background: linear-gradient(to right, #38bdf8, #a855f7);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            margin-bottom: 0.5rem;
+            color: #38bdf8;
+            text-decoration: none;
         }
 
-        header p {
-            color: #9ca3af;
+        .nav-links a {
+            color: #94a3b8;
+            text-decoration: none;
+            margin-left: 1.5rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: #38bdf8;
+        }
+
+        /* Hero Landing Container Banner */
+        .hero {
+            text-align: center;
+            padding: 4rem 1rem;
+            background: radial-gradient(circle at top, #1e1b4b 0%, #0f172a 100%);
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero h1 span {
+            color: #38bdf8;
+        }
+
+        .hero p {
+            color: #94a3b8;
             font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
         }
 
-        /* Responsive Dashboard Grid Layout */
-        .grid-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 1.5rem;
-            width: 100%;
+        /* Course Selector Layout Rows */
+        .courses-section {
             max-width: 1200px;
-            margin-bottom: 5rem;
+            margin: -2rem auto 4rem auto;
+            padding: 0 1rem;
+            width: 100%;
         }
 
-        .course-card {
-            background: rgba(255, 255, 255, 0.02);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 16px;
-            padding: 2rem;
+        .course-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .course-btn {
+            background: #1e293b;
+            border: 1px solid #334155;
+            padding: 1.5rem;
+            border-radius: 12px;
             text-align: center;
             text-decoration: none;
-            color: inherit;
-            transition: all 0.3s ease;
+            color: #f1f5f9;
+            font-weight: 600;
+            transition: all 0.2s;
+            cursor: pointer;
         }
 
-        .course-card:hover {
-            transform: translateY(-5px);
-            background: rgba(255, 255, 255, 0.05);
-            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+        .course-btn:hover {
+            border-color: #38bdf8;
+            transform: translateY(-3px);
+            background: #1e293b;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
         }
 
-        /* Dynamic accent colors for each card border */
-        .course-card.html:hover { border-color: #f97316; }
-        .course-card.css:hover { border-color: #3b82f6; }
-        .course-card.java:hover { border-color: #ef4444; }
-        .course-card.python:hover { border-color: #eab308; }
-
-        .icon {
-            font-size: 2rem;
-            margin-bottom: 1rem;
-            display: inline-block;
-        }
-
-        .course-card h2 {
-            font-size: 1.4rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .course-card p {
-            font-size: 0.9rem;
-            color: #9ca3af;
-        }
-
-        /* Detailed Wiki Notes Sections Layout */
-        .notes-container {
+        /* Tutorial Main Content Layout Area */
+        .main-container {
+            max-width: 1000px;
+            margin: 0 auto 5rem auto;
+            padding: 0 1rem;
             width: 100%;
-            max-width: 900px;
         }
 
-        .wiki-section {
-            background: #1f2937;
+        .tutorial-box {
+            background-color: #1e293b;
             border-radius: 12px;
+            border: 1px solid #334155;
             padding: 2.5rem;
             margin-bottom: 3rem;
-            border-left: 5px solid #fff;
-            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
-            scroll-margin-top: 2rem;
+            scroll-margin-top: 5rem;
         }
 
-        .wiki-section.html { border-left-color: #f97316; }
-        .wiki-section.css { border-left-color: #3b82f6; }
-        .wiki-section.java { border-left-color: #ef4444; }
-        .wiki-section.python { border-left-color: #eab308; }
-
-        .wiki-section h3 {
-            font-size: 1.8rem;
+        .tutorial-box h2 {
+            font-size: 2rem;
             margin-bottom: 1rem;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
+            color: #38bdf8;
+            border-bottom: 2px solid #334155;
+            padding-bottom: 0.5rem;
         }
 
-        .wiki-badge {
-            font-size: 0.75rem;
-            background: rgba(255,255,255,0.1);
-            padding: 2px 8px;
-            border-radius: 20px;
-            color: #d1d5db;
-        }
-
-        .wiki-section p {
-            font-size: 1.05rem;
+        .tutorial-box p {
+            color: #cbd5e1;
             line-height: 1.7;
-            color: #e5e7eb;
-            margin-bottom: 1.2rem;
-        }
-
-        .wiki-section ul {
-            margin-left: 1.5rem;
             margin-bottom: 1.5rem;
         }
 
-        .wiki-section li {
-            margin-bottom: 0.5rem;
-            line-height: 1.5;
-            color: #d1d5db;
+        /* Stylized Interactive Code Snippet Framework Blocks */
+        .code-window {
+            background-color: #0f172a;
+            border-radius: 8px;
+            border: 1px solid #334155;
+            overflow: hidden;
+            margin: 1.5rem 0;
         }
+
+        .code-header {
+            background-color: #1e293b;
+            padding: 0.5rem 1rem;
+            font-size: 0.85rem;
+            color: #94a3b8;
+            border-bottom: 1px solid #334155;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        pre {
+            padding: 1.2rem;
+            overflow-x: auto;
+            color: #38bdf8;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.95rem;
+        }
+
+        .code-html { color: #f97316; }
+        .code-css { color: #3b82f6; }
+        .code-java { color: #ef4444; }
+        .code-python { color: #eab308; }
 
         footer {
             margin-top: auto;
-            padding: 2rem 0;
-            color: #4b5563;
-            font-size: 0.9rem;
+            background-color: #1e293b;
+            padding: 2rem;
+            text-align: center;
+            color: #64748b;
+            border-top: 1px solid #334155;
         }
     </style>
 </head>
 <body>
 
-    <header>
-        <h1>@learntogrow</h1>
-        <p>Encyclopedic Documentation Hub</p>
-    </header>
-
-    <!-- Top Dashboard Grid Jump Menu -->
-    <nav class="grid-container">
-        <a href="#html-docs" class="course-card html">
-            <span class="icon">🌐</span>
-            <h2>HTML</h2>
-            <p>HyperText Markup Language Overview</p>
-        </a>
-
-        <a href="#css-docs" class="course-card css">
-            <span class="icon">🎨</span>
-            <h2>CSS</h2>
-            <p>Cascading Style Sheets Design Architecture</p>
-        </a>
-
-        <a href="#java-docs" class="course-card java">
-            <span class="icon">☕</span>
-            <h2>Java</h2>
-            <p>Statically Typed Enterprise Infrastructure</p>
-        </a>
-
-        <a href="#python-docs" class="course-card python">
-            <span class="icon">🐍</span>
-            <h2>Python</h2>
-            <p>Dynamic General Purpose Scripting Architecture</p>
-        </a>
+    <!-- Platform Header Navigation -->
+    <nav>
+        <a href="#" class="logo">@learntogrow</a>
+        <div class="nav-links">
+            <a href="#">Home</a>
+            <a href="#html-course">HTML</a>
+            <a href="#css-course">CSS</a>
+            <a href="#java-course">Java</a>
+            <a href="#python-course">Python</a>
+        </div>
     </nav>
 
-    <!-- Actual Encyclopedic Reference Sections -->
-    <main class="notes-container">
+    <!-- Welcome Hero Section -->
+    <section class="hero">
+        <h1>Learn Coding with <span>@learntogrow</span></h1>
+        <p>Confused about where to start? Read our structured coding notes below to master programming basics quickly.</p>
+    </section>
 
-        <!-- HTML Documentation -->
-        <section id="html-docs" class="wiki-section html">
-            <h3>HTML <span class="wiki-badge">Wikipedia Overview</span></h3>
-            <p><strong>Hypertext Markup Language (HTML)</strong> is the standard markup language for documents designed to be displayed in a web browser. Along with Cascading Style Sheets (CSS) and JavaScript, it forms a triad of cornerstone technologies for the World Wide Web.</p>
-            <p>Web browsers receive HTML documents from a web server or from local storage and render them into multimedia web pages. HTML describes the structure of a web page semantically and originally included cues for its appearance.</p>
-            <ul>
-                <li><strong>Structural elements:</strong> Defines formatting blocks such as headings (<code>&lt;h1&gt;</code> to <code>&lt;h6&gt;</code>), paragraphs (<code>&lt;p&gt;</code>), and lists.</li>
-                <li><strong>Semantic elements:</strong> Tells browsers and search engines exactly what kind of content is hosted (e.g., <code>&lt;article&gt;</code>, <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>).</li>
-                <li><strong>History:</strong> First publicly described by Tim Berners-Lee in late 1991 consisting of 18 basic elements.</li>
-            </ul>
+    <!-- Interactive Navigation Cards Grid -->
+    <section class="courses-section">
+        <div class="course-grid">
+            <a href="#html-course" class="course-btn">🌐 HTML Tutorials</a>
+            <a href="#css-course" class="course-btn">🎨 CSS Tutorials</a>
+            <a href="#java-course" class="course-btn">☕ Java Tutorials</a>
+            <a href="#python-course" class="course-btn">🐍 Python Tutorials</a>
+        </div>
+    </section>
+
+    <!-- Live Document Learning Notes -->
+    <main class="main-container">
+
+        <!-- HTML Component -->
+        <section id="html-course" class="tutorial-box">
+            <h2>HTML Tutorial Notes</h2>
+            <p>HyperText Markup Language (HTML) is the core blueprint layout layer of any web property. Use it to construct headings, paragraphs, structural blocks, data tables, and anchor endpoints.</p>
+            
+            <div class="code-window">
+                <div class="code-header"><span>index.html</span><span>Example Syntax</span></div>
+                <pre class="code-html">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;My First Page&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Welcome to LearnToGrow&lt;/h1&gt;
+    &lt;p&gt;This is a basic HTML paragraph tag.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </div>
         </section>
 
-        <!-- CSS Documentation -->
-        <section id="css-docs" class="wiki-section css">
-            <h3>CSS <span class="wiki-badge">Wikipedia Overview</span></h3>
-            <p><strong>Cascading Style Sheets (CSS)</strong> is a style sheet language used for specifying the presentation and styling of a document written in a markup language like HTML or XML (including XML dialects such as SVG, MathML, or XHTML).</p>
-            <p>CSS is explicitly designed to enable the clear separation of content from presentation details—including layout constraints, color values, dynamic typographic selections, and element positioning metrics.</p>
-            <ul>
-                <li><strong>The Cascade:</strong> Refers to the internal layout prioritization logic that resolves styling conflicts rules based on specificity and rule order.</li>
-                <li><strong>Layout Engines:</strong> Supports contemporary design schemes including explicit absolute coordinates, dynamic Flexbox streams, and bi-dimensional CSS Grids.</li>
-                <li><strong>Performance:</strong> Extracted stylesheet components are cached by the browser natively to accelerate transitions across interconnected web properties.</li>
-            </ul>
+        <!-- CSS Component -->
+        <section id="css-course" class="tutorial-box">
+            <h2>CSS Tutorial Notes</h2>
+            <p>Cascading Style Sheets (CSS) handle design composition rules. It overrides primitive page element rendering styles to configure margins, padding arrays, colors, custom text decorations, dynamic Flexbox channels, or desktop layout grids.</p>
+            
+            <div class="code-window">
+                <div class="code-header"><span>style.css</span><span>Example Syntax</span></div>
+                <pre class="code-css">body {
+    background-color: #0f172a;
+    color: white;
+}
+
+h1 {
+    color: #38bdf8;
+    text-align: center;
+    font-size: 24px;
+}</pre>
+            </div>
         </section>
 
-        <!-- Java Documentation -->
-        <section id="java-docs" class="wiki-section java">
-            <h3>Java <span class="wiki-badge">Wikipedia Overview</span></h3>
-            <p><strong>Java</strong> is a high-level, class-based, object-oriented programming language that is designed to have as few implementation dependencies as possible. It runs securely across millions of modern servers, desktop clients, and mobile operating environments.</p>
-            <p>It operates under the foundational engineering mandate: <em>"Write once, run anywhere"</em> (WORA), meaning that compiled Java code can run on all platforms that support Java without the need to recompile the original program.</p>
-            <ul>
-                <li><strong>Compilation Architecture:</strong> Source code is compiled down to platform-agnostic <strong>Bytecode</strong>, which is executed instantly by a specialized Java Virtual Machine (JVM).</li>
-                <li><strong>Memory Management:</strong> Employs integrated automatic garbage collection routines to allocate and purge physical system space automatically without manually declaring pointers.</li>
-                <li><strong>Typing Paradigm:</strong> Statically typed ecosystem which enforces strict compile-time checks to protect code integrity.</li>
-            </ul>
+        <!-- Java Component -->
+        <section id="java-course" class="tutorial-box">
+            <h2>Java Tutorial Notes</h2>
+            <p>Java is a robust, statically typed object-oriented programming engine used for backend applications and corporate infrastructure. Every application operates with isolated Class objects containing methods inside structural systems code definitions.</p>
+            
+            <div class="code-window">
+                <div class="code-header"><span>Main.java</span><span>Example Syntax</span></div>
+                <pre class="code-java">public class Main {
+    public static void main(String[] args) {
+        // This prints text out to the runtime system terminal window
+        System.out.println("Hello, Welcome to LearnToGrow!");
+    }
+}</pre>
+            </div>
         </section>
 
-        <!-- Python Documentation -->
-        <section id="python-docs" class="wiki-section python">
-            <h3>Python <span class="wiki-badge">Wikipedia Overview</span></h3>
-            <p><strong>Python</strong> is a high-level, general-purpose programming language. Its design philosophy emphasizes code readability with the use of significant indentation to clearly delineate logical syntax blocks.</p>
-            <p>Python is dynamically typed and garbage-collected. It supports multiple programming paradigms, including structured (particularly procedural), object-oriented, and functional programming methodologies.</p>
-            <ul>
-                <li><strong>Syntax Cleanliness:</strong> Discards structural curly brackets completely in favor of explicit whitespace formatting constraints to enhance team readability.</li>
-                <li><strong>Batteries Included:</strong> Ships natively with an massive standard library equipped to handle complex regex, mathematical operations, file systems, and web sockets effortlessly.</li>
-                <li><strong>Ecosystem Strengths:</strong> Dominates global rankings in data analytics, machine learning engines, artificial intelligence models, and microservice backends.</li>
-            </ul>
+        <!-- Python Component -->
+        <section id="python-course" class="tutorial-box">
+            <h2>Python Tutorial Notes</h2>
+            <p>Python is a clean, readable general purpose scripting architecture. Code structures replace explicit structural layout signs (like curly braces or syntax semi-colons) entirely with uniform indentation blocks.</p>
+            
+            <div class="code-window">
+                <div class="code-header"><span>main.py</span><span>Example Syntax</span></div>
+                <pre class="code-python"># This is a sample text comment entry line inside script data
+print("Hello, Welcome to LearnToGrow!")
+
+# Simple Variable Array Conditional Check Demo Logic
+course_name = "Python"
+if course_name == "Python":
+    print("Let's master data automation lines.")</pre>
+            </div>
         </section>
 
     </main>
 
+    <!-- Footer Area -->
     <footer>
-        &copy; 2026 @learntogrow. Content sourced dynamically via Wikipedia specifications.
+        <p>&copy; 2026 @learntogrow | Inspired by CodeWithHarry Learning Frameworks.</p>
     </footer>
 
 </body>
